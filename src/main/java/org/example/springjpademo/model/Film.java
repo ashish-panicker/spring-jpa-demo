@@ -6,9 +6,11 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import org.example.springjpademo.model.converters.RatingConverter;
 import org.example.springjpademo.model.converters.SpecialFeatureSetConverter;
+import org.example.springjpademo.model.converters.YearConverter;
 
 import java.math.BigDecimal;
 import java.time.Instant;
+import java.time.Year;
 import java.util.Set;
 
 @Entity
@@ -30,7 +32,8 @@ public class Film {
     private String description;
 
     @Column(name = "release_year")
-    private int year;
+    @Convert(converter = YearConverter.class)
+    private Year year;
 
     @Column(name = "language_id")
     private int languageId;
