@@ -5,9 +5,11 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import org.example.springjpademo.model.converters.RatingConverter;
+import org.example.springjpademo.model.converters.SpecialFeatureSetConverter;
 
 import java.math.BigDecimal;
 import java.time.Instant;
+import java.util.Set;
 
 @Entity
 @Table(name = "film")
@@ -51,8 +53,8 @@ public class Film {
     @Convert(converter = RatingConverter.class)
     private Rating rating;
 
-    @Enumerated(EnumType.STRING)
-    private SpecialFeature specialFeature;
+    @Convert(converter = SpecialFeatureSetConverter.class)
+    private Set<SpecialFeature> specialFeature;
 
     @Column(name = "last_update")
     private Instant lastUpdate;
