@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.example.springjpademo.model.converters.RatingConverter;
 
 import java.math.BigDecimal;
 import java.time.Instant;
@@ -46,7 +47,8 @@ public class Film {
     @Column(name = "replacement_cost", precision = 5, scale = 2, nullable = false)
     private BigDecimal replacementCost;
 
-    @Enumerated(EnumType.STRING)
+    @Column(name = "rating")
+    @Convert(converter = RatingConverter.class)
     private Rating rating;
 
     @Enumerated(EnumType.STRING)
